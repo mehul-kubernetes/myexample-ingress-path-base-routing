@@ -1,0 +1,38 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: myexample-path-app2
+  labels:
+    app: myexample-path-app2
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: myexample-path-app2
+  template:
+    metadata:
+      name: myexample-path-app2
+      labels:
+        app: myexample-path-app2
+    spec:
+      containers:
+      - name: myexample-path-app2
+        image: mehul1887/kubernetes-ingress-path-base-routing-app2
+        ports:
+          - containerPort: 80
+---
+
+apiVersion: v1
+kind: Service
+metadata:
+  name: myexample-path-app2
+  labels:
+    app: myexample-path-app2
+spec:
+  type: ClusterIP
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 80
+  selector:
+    app: myexample-path-app2
